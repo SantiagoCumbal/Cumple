@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz Cumpleaños mi Andy ✨</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@100;900&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            font-family: 'Montserrat', sans-serif;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(circle at center, #1a3d5d 0%, #0a192f 100%);
+        }
+
+        canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 1;
+        }
+
+        .container {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.03);
+            padding: 50px 70px;
+            border-radius: 60px;
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 0 80px rgba(0, 180, 255, 0.2);
+            max-width: 80%;
+        }
+
+        h1 {
+            color: #b2ebf2;
+            font-size: 1.2rem;
+            letter-spacing: 10px;
+            font-weight: 100;
+            margin: 0;
+            text-transform: uppercase;
+            opacity: 0.7;
+        }
+
+        .name {
+            font-family: 'Dancing Script', cursive;
+            font-size: 7.5rem;
+            font-weight: 700;
+            margin: 5px 0;
+            
+            /* Efecto de brillo metálico animado */
+            background: linear-gradient(
+                to right, 
+                #82d2ff 20%, 
+                #ffffff 40%, 
+                #ffffff 60%, 
+                #82d2ff 80%
+            );
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            
+            filter: drop-shadow(0 0 20px rgba(130, 210, 255, 0.4));
+            
+            /* Combinación de brillo y latido suave */
+            animation: shine 3s linear infinite, latido 4s ease-in-out infinite;
+            display: block;
+        }
+
+        @keyframes shine {
+            to { background-position: 200% center; }
+        }
+
+        @keyframes latido {
+            0%, 100% { transform: scale(1) rotate(-1deg); }
+            50% { transform: scale(1.06) rotate(1deg); }
+        }
+
+        .sub {
+            color: #ffffff;
+            font-size: 1rem;
+            letter-spacing: 6px;
+            font-weight: 900;
+            margin-top: -5px;
+            text-transform: uppercase;
+            background: rgba(130, 210, 255, 0.15);
+            padding: 8px 20px;
+            display: inline-block;
+            border-radius: 10px;
+            border: 1px solid rgba(130, 210, 255, 0.2);
+        }
+
+        .mensaje {
+            margin-top: 35px;
+            color: #dff6ff;
+            font-size: 1.1rem;
+            font-weight: 300;
+            letter-spacing: 3px;
+            text-transform: lowercase;
+            font-variant: small-caps;
+            border-top: 1px solid rgba(130, 210, 255, 0.2);
+            padding-top: 20px;
+            opacity: 0.9;
+        }
+
+        /* Responsive para móviles */
+        @media (max-width: 600px) {
+            .name { font-size: 4.5rem; }
+            .container { padding: 40px 30px; }
+            h1 { font-size: 0.9rem; letter-spacing: 5px; }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="canvas"></canvas>
+
+    <div class="container">
+        <h1>¡Feliz Cumpleaños!</h1>
+        <div class="name">Mi Andy</div>
+        <div class="sub">Eres mi todo</div>
+        <div class="mensaje">
+            mi más bella estrella
+        </div>
+    </div>
+
+    <script>
+        const canvas = document.getElementById("canvas");
+        const ctx = canvas.getContext("2d");
+
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        let hearts = [];
+        let stars = [];
+
+        class Heart {
+            constructor() {
+                this.reset();
+            }
+
+            reset() {
+                this.x = Math.random() * canvas.width;
+                this.y = canvas.height + Math.random() * 400;
+                this.size = Math.random() * 12 + 6;
+                this.speed = Math.random() * 1.2 + 0.4;
+                this.opacity = Math.random() * 0.5 + 0.2;
+                
+                // Variedad de tonos celeste y blanco
+                const hue = Math.random() * 30 + 190; 
+                this.color = `hsla(${hue}, 85%, 75%, ${this.opacity})`;
+            }
+
+            draw() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.beginPath();
+                
+                // Curvas de Bézier para un corazón estético
+                ctx.moveTo(0, 0);
+                ctx.bezierCurveTo(-this.size, -this.size, -this.size * 2, this.size / 3, 0, this.size * 2);
+                ctx.bezierCurveTo(this.size * 2, this.size / 3, this.size, -this.size, 0, 0);
+
+                ctx.fillStyle = this.color;
+                ctx.shadowBlur = 15;
+                ctx.shadowColor = this.color;
+                ctx.fill();
+                ctx.restore();
+            }
+
+            update() {
+                this.y -= this.speed;
+                // Pequeño bamboleo lateral
+                this.x += Math.sin(this.y / 50) * 0.5;
+
+                if (this.y < -100) {
+                    this.reset();
+                }
+            }
+        }
+
+        class Star {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 1.5;
+                this.blink = Math.random() * 0.05;
+                this.opacity = Math.random();
+            }
+
+            draw() {
+                this.opacity += this.blink;
+                if (this.opacity > 1 || this.opacity < 0.2) this.blink *= -1;
+                
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(255, 255, 255, ${this.opacity})`;
+                ctx.fill();
+            }
+        }
+
+        function init() {
+            hearts = [];
+            stars = [];
+            // Crear partículas
+            for (let i = 0; i < 70; i++) {
+                hearts.push(new Heart());
+            }
+            for (let i = 0; i < 150; i++) {
+                stars.push(new Star());
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            stars.forEach(s => s.draw());
+            hearts.forEach(h => {
+                h.update();
+                h.draw();
+            });
+
+            requestAnimationFrame(animate);
+        }
+
+        window.addEventListener("resize", () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            init();
+        });
+
+        init();
+        animate();
+    </script>
+</body>
+</html>
